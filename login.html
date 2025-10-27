@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ExamEase</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffffff, #e6f0ff);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .auth-container {
+      background: #fff;
+      border-radius: 16px;
+      padding: 35px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #1d2671;
+      font-size: 1.8rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .toggle {
+      margin-top: 15px;
+      color: #555;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .toggle:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1 id="formTitle">Login to ExamEase</h1>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <div id="errorMsg" class="error"></div>
+
+    <button onclick="handleAuth()">Login</button>
+    <div class="toggle" onclick="toggleForm()">Don't have an account? Sign Up</div>
+  </div>
+
+  <script>
+    let isLogin = true;
+
+    function toggleForm() {
+      const title = document.getElementById("formTitle");
+      const btn = document.querySelector("button");
+      const toggle = document.querySelector(".toggle");
+      const error = document.getElementById("errorMsg");
+      error.textContent = "";
+
+      isLogin = !isLogin;
+      if (isLogin) {
+        title.textContent = "Login to ExamEase";
+        btn.textContent = "Login";
+        toggle.textContent = "Don't have an account? Sign Up";
+      } else {
+        title.textContent = "Create an Account";
+        btn.textContent = "Sign Up";
+        toggle.textContent = "Already have an account? Login";
+      }
+    }
+
+    async function handleAuth() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const error = document.getElementById("errorMsg");
+
+      if (!username || !password) {
+        error.textContent = "⚠️ Please fill all fields.";
+        return;
+      }
+
+      const hashedPassword = await hashPassword(password);
+      const users = JSON.parse(localStorage.getItem("users")) || {};
+
+      if (isLogin) {
+        if (users[username] && users[username] === hashedPassword) {
+          localStorage.setItem("loggedInUser", username);
+          window.location.href = "index.html";
+        } else {
+          error.textContent = "❌ Invalid username or password.";
+        }
+      } else {
+        if (users[username]) {
+          error.textContent = "⚠️ Username already exists.";
+        } else {
+          users[username] = hashedPassword;
+          localStorage.setItem("users", JSON.stringify(users));
+          localStorage.setItem("loggedInUser", username);
+          window.location.href = "index.html";
+        }
+      }
+    }
+
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+      return hashHex;
+    }
+  </script>
+</body>
+</html>

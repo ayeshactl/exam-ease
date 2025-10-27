@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Your Test History</h1>
+    <div id="historyArea"></div>
+    <button onclick="window.location.href='index.html'">🏠 Back to Home</button>
+  </div>
+
+  <script>
+    const historyArea = document.getElementById("historyArea");
+const user = localStorage.getItem("loggedInUser");
+const allHistories = JSON.parse(localStorage.getItem("userHistories")) || {};
+const history = allHistories[user] || [];
+
+    if (history.length === 0) {
+      historyArea.innerHTML = "<p>No test history found.</p>";
+    } else {
+      historyArea.innerHTML = history.map(
+        (item, index) => `
+        <div class="option">
+          <strong>Test ${index + 1}</strong><br>
+          Exam: ${item.exam.toUpperCase()}<br>
+          Score: ${item.score}/${item.total}<br>
+          Date: ${item.date}
+        </div>
+      `
+      ).join("");
+    }
+  </script>
+</body>
+</html>

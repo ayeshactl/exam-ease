@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamEase - Mock Test Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamEase - Mock Test Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .user-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+    .logout-btn {
+      margin-left: 10px;
+      background-color: #e63946;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 🔒 User Info Bar -->
+    <div class="user-bar">
+      <span id="welcomeUser"></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+
+<h1>📘 ExamEase</h1>
+<p>Choose your exam and start your mock test!</p>
+
+<!-- Exam Selection -->
+<div class="input-group">
+  <label for="examSelect">Select Exam:</label>
+  <select id="examSelect">
+    <option value="gk">General Knowledge</option>
+    <option value="science">Science / NEET</option>
+    <option value="math">Math / JEE</option>
+    <option value="cet">CET</option>
+    <option value="gate">GATE</option>
+  </select>
+</div>
+
+<!-- Subject Selection -->
+<div class="input-group">
+  <label for="subjectSelect">Select Subject:</label>
+  <select id="subjectSelect">
+    <option value="default">General</option>
+    <option value="physics">Physics</option>
+    <option value="chemistry">Chemistry</option>
+    <option value="biology">Biology</option>
+    <option value="math">Math</option>
+    <option value="gk">General Knowledge</option>
+  </select>
+</div>
+
+<!-- Difficulty Selection -->
+<div class="input-group">
+  <label for="difficultySelect">Select Difficulty:</label>
+  <select id="difficultySelect">
+    <option value="easy">Easy</option>
+    <option value="medium" selected>Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+</div>
+
+<!-- Buttons -->
+<div class="button-group">
+  <button onclick="startTest()">🚀 Start Test</button>
+  <button onclick="window.location.href='history.html'">📊 View History</button>
+</div>
+ 
+
+  </div>
+
+  <script>
+    // 🔒 Login Check
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    const welcomeUser = document.getElementById("welcomeUser");
+
+    if (!loggedInUser) {
+      window.location.href = "login.html";
+    } else {
+      welcomeUser.textContent = `👋 Welcome, ${loggedInUser}`;
+    }
+
+    // 🚪 Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    // 🧩 Start Test
+    function startTest() {
+      const exam = document.getElementById("examSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const difficulty = document.getElementById("difficultySelect").value;
+
+      localStorage.setItem("examType", exam);
+      localStorage.setItem("subject", subject);
+      localStorage.setItem("difficulty", difficulty);
+
+      window.location.href = "test.html";
+    }
+  </script>
+
+</body>
+</html>
+
+  </div>
+
+  <script>
+    function startTest() {
+      const exam = document.getElementById("examSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const difficulty = document.getElementById("difficultySelect").value;
+
+      localStorage.setItem("examType", exam);
+      localStorage.setItem("subject", subject);
+      localStorage.setItem("difficulty", difficulty);
+
+      window.location.href = "test.html";
+    }
+  </script>
+</body>
+</html>
